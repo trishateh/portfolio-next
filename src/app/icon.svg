@@ -1,9 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#ff3d14"/>
-  <g fill="#0d0c10">
-    <rect x="8" y="16" width="15" height="15" rx="2"/>
-    <rect x="24.5" y="16" width="15" height="15" rx="2"/>
-    <rect x="41" y="16" width="15" height="15" rx="2"/>
-    <rect x="24.5" y="32.5" width="15" height="15" rx="2"/>
+  <style>
+    .tile { fill: #060609 }
+    @media (prefers-color-scheme: light) { .tile { fill: #f7f6f3 } }
+  </style>
+  <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="8" y1="16" x2="39.5" y2="47.5">
+    <stop offset="0" stop-color="#c084fc"/>
+    <stop offset=".55" stop-color="#6366f1"/>
+    <stop offset="1" stop-color="#5eead4"/>
+  </linearGradient>
+  <rect class="tile" width="64" height="64" rx="14"/>
+  <g fill="url(#g)">
+    <rect x="8" y="16" width="15" height="15" rx="3"/>
+    <rect x="24.5" y="16" width="15" height="15" rx="3"/>
+    <rect x="41" y="16" width="15" height="15" rx="3"/>
+    <rect x="24.5" y="32.5" width="15" height="15" rx="3"/>
   </g>
 </svg>
