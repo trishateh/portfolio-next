@@ -1,4 +1,5 @@
-// The T-block. Also in src/app/icon.svg and the app icons.
+// The T-block. The browser tab and app icons have it in purple, blue and mint:
+// see src/app/icon.svg.
 export default function Logo({ className }: { className?: string }) {
   return (
     <svg
