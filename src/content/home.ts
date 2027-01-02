@@ -84,7 +84,7 @@ export const chapters = {
 } satisfies Record<string, Chapter>;
 
 export const hiring = {
-  title: "Hiring? Here’s the short version.",
+  title: "Hiring? I’d love to hear more.",
   answers: [
     {
       q: "How much have you shipped?",
@@ -112,7 +112,7 @@ export const hiring = {
     },
     {
       q: "Do you work with AI?",
-      a: "Yes. AI agents help me work faster, and I spoke about AI at Solana Summit.",
+      a: "Yes. I code with AI agents, and I can build AI automations for a team’s repetitive work. I also spoke about AI at Solana Summit.",
     },
     {
       q: "Which languages do you speak?",
@@ -129,7 +129,7 @@ export const hiring = {
 
 export const contact = {
   title: "Let’s talk.",
-  body: "If you’re hiring, or building something new, I’d love to hear about it.",
+  body: "If you’re hiring, or building something new, drop me a line.",
 };
 
 // The game on the site. "ride" is the rollercoaster before the contact section,
