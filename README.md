@@ -1,84 +1,39 @@
-# Trisha Teh — Portfolio
+# trishateh.com
 
-Personal portfolio site for Trisha Teh, Senior Full-Stack Web3 Engineer. A single-page
-portfolio (`/`) plus a project case study route (`/projects/arcaden`), built with the
-Next.js App Router and TypeScript, styled with Tailwind CSS around a Solana-inspired
-purple → blue → green brand system, and animated with Framer Motion.
-
-## Tech Stack
-
-- [Next.js 14](https://nextjs.org/) (App Router) + [TypeScript](https://www.typescriptlang.org/)
-- [Tailwind CSS 3](https://tailwindcss.com/)
-- [Framer Motion](https://www.framer.com/motion/) for animation
-- [Zod](https://zod.dev/) for data validation
-- [Lucide](https://lucide.dev/) / [React Icons](https://react-icons.github.io/react-icons/) for iconography
-
-## Getting Started
-
-### Requirements
-
-- Node.js 18+ (LTS)
-- npm
-
-### Installation
+My portfolio. Next.js 14 (App Router), TypeScript and Tailwind CSS, hosted on Netlify.
 
 ```bash
 npm install
-```
-
-### Development
-
-```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the site.
+`npm run build` makes the production build and `npm run lint` checks the code.
 
-### Build & Run
+## Where things are
 
-```bash
-npm run build
-npm run start
-```
+| To change | Edit |
+| --- | --- |
+| Words on the home page | `src/content/home.ts` |
+| The "Everything I’ve built" list | `src/lib/projects.ts` |
+| A project page | `src/lib/case-studies/` |
+| Colours and themes | `src/app/globals.css` |
+| Home page layout | `src/app/components/home/home.module.css` |
+| Artwork sizes and alt text | `src/lib/art.ts` |
 
-### Lint
+[DESIGN.md](DESIGN.md) explains the look and the rules behind it.
 
-```bash
-npm run lint
-```
+### Adding a project page
 
-## Design System
+1. Copy one of the files in `src/lib/case-studies/` and add it to `index.ts` there.
+2. Put a 1200×630 JPG named after its slug in `public/images/og/`. It's the picture people see when they share the link.
+3. Link to it from `src/lib/projects.ts`.
 
-The site follows a documented brand system — near-black base (`#060609`) with a signature
-purple → blue → green gradient (`#9945FF` → `#5497D5` → `#14F195`), oversized display
-type, and monospace accents. See [`src/app/brand-guide.md`](src/app/brand-guide.md) for
-the full color palette, typography scale, spacing/shadow tokens, and motion rules before
-making UI changes.
+The sitemap picks it up by itself.
 
-## SEO
+## Contact form
 
-The site ships a dynamic `sitemap.ts` and `robots.ts`, JSON-LD structured data, a
-code-generated Open Graph image (via `next/og`), and a `public/llms.txt` file describing
-the site for AI crawlers.
+The form uses [Netlify Forms](https://docs.netlify.com/forms/setup/). Netlify finds it through `public/__forms.html`, so the field names there have to match `ContactForm.tsx`. It only works once deployed: locally, sending shows the error message.
 
-## Scripts
+## Icons
 
-Utility scripts under `scripts/` (run with Node, not part of the build):
-
-- **`scripts/generate-icons.mjs`** — Regenerates favicon and PWA icons (including
-  `favicon.ico`) from the `public/favicon.svg` logo mark using `sharp` and `png-to-ico`.
-  ```bash
-  node scripts/generate-icons.mjs
-  ```
-- **`scripts/optimize-images.mjs`** — Converts raster images under `public/images` to
-  WebP using `sharp`. Idempotent — skips sources whose `.webp` output is already up to
-  date.
-  ```bash
-  node scripts/optimize-images.mjs
-  ```
-
-## Deployment
-
-The site is deployed on [Netlify](https://www.netlify.com/). The contact form uses
-[Netlify Forms](https://docs.netlify.com/forms/setup/), with the static form definition
-in `public/__forms.html` so Netlify can detect and provision it at build time.
+`src/app/icon.svg` is the source. After changing it, run `node scripts/generate-icons.mjs`.

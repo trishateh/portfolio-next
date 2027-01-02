@@ -1,0 +1,279 @@
+/* ---------------------------------------------------------------- header
+   Breakpoints are in em, so they also allow for a larger browser font size. */
+.header {
+  position: fixed;
+  z-index: 20;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.25rem;
+  color: var(--ink);
+  transition: transform 0.3s, background-color 0.2s;
+}
+
+.header[data-bar="shown"],
+.header[data-bar="hidden"] {
+  background: color-mix(in srgb, var(--hero) 82%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+/* Stays put for keyboard users while one of its controls has focus. */
+.header[data-bar="hidden"]:not(:has(:focus-visible)) {
+  transform: translateY(-101%);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  margin-right: auto;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.header[data-bar="top"][data-on-black="true"] .logo {
+  color: var(--on-dark);
+}
+
+@media (max-width: 23.6875em) {
+  .logo span {
+    display: none;
+  }
+}
+
+.nav {
+  display: none;
+}
+
+.nav[data-open="true"] {
+  position: absolute;
+  inset: calc(100% + 1px) 0 auto;
+  display: grid;
+  padding: 0.5rem 1.25rem 1.25rem;
+  max-height: calc(100svh - 4.5rem);
+  overflow-y: auto;
+  background: var(--hero);
+  box-shadow: 0 1px 0 var(--line), 0 24px 40px rgb(0 0 0 / 0.16);
+}
+
+.nav[data-open="true"] a {
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
+}
+
+.nav[data-open="true"] a:last-child {
+  border: 0;
+}
+
+.nav[data-open="true"] a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.25em;
+}
+
+/* Comes before the links in the markup, so Tab goes from it into the menu. */
+.menuButton {
+  order: 1;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 99px;
+  background: var(--pill);
+}
+
+@media (min-width: 47.5em) {
+  .header {
+    padding: 1.125rem 2.5rem;
+  }
+
+  .nav,
+  .nav[data-open="true"] {
+    position: static;
+    display: flex;
+    max-height: none;
+    overflow: visible;
+    padding: 0.25rem;
+    border-radius: 99px;
+    background: var(--pill);
+    box-shadow: none;
+  }
+
+  .nav a,
+  .nav[data-open="true"] a {
+    padding: 0.5rem 1.125rem;
+    border: 0;
+    border-radius: 99px;
+    font-size: 1rem;
+    letter-spacing: 0;
+    transition: background-color 0.18s;
+  }
+
+  .nav a:hover,
+  .nav a[aria-current] {
+    background: var(--pill-on);
+  }
+
+  .menuButton {
+    display: none;
+  }
+}
+
+@media (min-width: 64em) {
+  .header {
+    padding-inline: calc(64vw / 14.4);
+  }
+}
+
+/* ---------------------------------------------------------- theme toggle */
+.toggle {
+  display: flex;
+  padding: 0.25rem;
+  border-radius: 99px;
+  background: var(--pill);
+}
+
+.toggle button {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 99px;
+  color: var(--muted);
+  transition: color 0.18s, background-color 0.18s;
+}
+
+.toggle button:hover {
+  color: var(--ink);
+}
+
+/* Drawn from <html data-mode>, which is set before first paint. */
+:global(html[data-mode="system"]) .toggle [data-mode-option="system"],
+:global(html[data-mode="light"]) .toggle [data-mode-option="light"],
+:global(html[data-mode="dark"]) .toggle [data-mode-option="dark"] {
+  background: var(--pill-on);
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------- skip link */
+.skip {
+  position: fixed;
+  z-index: 30;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--bg);
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+/* ---------------------------------------------------------------- footer */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding: 1.25rem;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+}
+
+.footer a,
+.footer button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.25em;
+}
+
+.footer a:hover,
+.footer button:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+@media (min-width: 47.5em) {
+  .footer {
+    padding: 1.5rem 2.5rem;
+  }
+}
+
+@media (min-width: 64em) {
+  .footer {
+    padding-inline: calc(64vw / 14.4);
+  }
+}
+
+.footer .game {
+  flex-basis: 100%;
+}
+
+/* ------------------------------------------------------------ tiny screens
+   320px phones, and bigger ones with very large text. */
+@media (max-width: 20.5em) {
+  .header {
+    gap: 0.25rem;
+    padding-inline: 0.875rem;
+  }
+
+  .toggle button {
+    width: 2rem;
+  }
+}
+
+/* -------------------------------------------------------------- no scripts
+   There is no menu button or toggle to press, so show the links as they are
+   and let the system theme decide. Last, so it wins over everything above. */
+@media (scripting: none) {
+  .header {
+    position: absolute;
+    flex-wrap: wrap;
+  }
+
+  .toggle,
+  .menuButton {
+    display: none;
+  }
+
+  .nav {
+    display: flex;
+    gap: 1.25rem;
+  }
+}
+
+@media (scripting: none) and (max-width: 47.49em) {
+  .header {
+    gap: 0 1rem;
+    padding-block: 0.5rem 0;
+  }
+
+  .nav {
+    gap: 1rem;
+  }
+
+  .header[data-on-black="true"] .nav {
+    color: var(--on-dark);
+  }
+}

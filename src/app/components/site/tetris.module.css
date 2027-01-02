@@ -1,0 +1,99 @@
+/* Always dark, like an arcade cabinet, whatever the theme. */
+.panel {
+  --ink: #f5f3fa;
+  display: flex;
+  gap: 1rem;
+  height: 34rem;
+  max-height: 90svh;
+  max-width: 30rem;
+  margin: 1rem auto;
+  padding: 1rem;
+  border-radius: 20px;
+  background: #0b0910;
+  color: var(--ink);
+  outline-offset: -4px;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.board {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+
+.board canvas {
+  display: block;
+  position: absolute;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  border-radius: 12px;
+  background: rgb(11 9 16 / 0.72);
+  text-align: center;
+}
+
+.panel .overlay button {
+  color: var(--on-accent);
+  text-decoration: none;
+  min-height: 3.125rem;
+}
+
+.big {
+  font-size: 1.75rem;
+  letter-spacing: -0.03em;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.panel .controls button {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  max-width: 3.75rem;
+  height: 3rem;
+  border-radius: 14px;
+  background: #1d1c23;
+  color: var(--ink);
+  touch-action: manipulation;
+}
+
+.panel .controls button:active {
+  background: #3a3843;
+}
+
+.score {
+  width: 4.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.score dt {
+  color: #aaa6b6;
+}
+
+.score dd {
+  font-size: 1.25rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}

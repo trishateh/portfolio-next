@@ -1,101 +1,81 @@
-import Link from "next/link";
-import { ArrowLeft, ExternalLink } from "lucide-react";
-import Chip from "../ui/Chip";
-import Button from "../ui/Button";
-import Reveal from "./Reveal";
-import StatStrip from "./StatStrip";
-import type { CaseStudy } from "@/lib/case-studies/schema";
+import type { CSSProperties } from "react";
+import Image from "next/image";
+import { scenes, type Scene } from "@/lib/art";
+import type { CaseStudy } from "@/lib/case-studies/types";
+import Picture from "../home/Picture";
+import { ArrowOut } from "../site/icons";
+import styles from "./case-study.module.css";
 
-// Renders the title with the single allowed gradient-text span.
-function HeroTitle({
-  title,
-  gradientWord,
-}: {
-  title: string;
-  gradientWord?: string;
-}) {
-  if (!gradientWord || !title.includes(gradientWord)) {
-    return <>{title}</>;
-  }
-  const [before, ...rest] = title.split(gradientWord);
-  const after = rest.join(gradientWord);
-  return (
-    <>
-      {before}
-      <span className="gradient-text">{gradientWord}</span>
-      {after}
-    </>
-  );
-}
-
-interface CaseStudyHeroProps {
-  caseStudy: CaseStudy;
-}
-
-export default function CaseStudyHero({ caseStudy }: CaseStudyHeroProps) {
-  const { links } = caseStudy;
-  const primaryLink = links.live ?? links.store;
+export default function CaseStudyHero({ study }: { study: CaseStudy }) {
+  const { hero } = study;
+  const art = "art" in hero ? hero.art : null;
+  const spec: Scene | null = art && scenes[art];
+  // The congress badge hangs from its own lanyard, so the wall has no cord.
+  const cord = art === "mapacs" ? "none" : hero.cord;
 
   return (
-    <header className="mb-20 md:mb-28">
-      <Reveal>
-        <Link
-          href="/#projects"
-          className="mb-12 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-slate-400 transition-colors hover:text-white"
-        >
-          <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
-          back to projects
-        </Link>
-
-        <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-brand-accent">
-          {caseStudy.eyebrow}
-        </p>
-        <h1 className="max-w-4xl font-display text-display-lg text-white">
-          <HeroTitle
-            title={caseStudy.title}
-            gradientWord={caseStudy.gradientWord}
-          />
-        </h1>
-        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-slate-300">
-          {caseStudy.intro}
-        </p>
-      </Reveal>
-
-      <Reveal delay={0.08}>
-        {(caseStudy.role || caseStudy.timeline) && (
-          <p className="mt-6 font-mono text-xs uppercase tracking-[0.2em] text-slate-500">
-            {[caseStudy.role, caseStudy.timeline].filter(Boolean).join(" · ")}
+    <section className={`${styles.hero} ${styles[hero.wall]}`}>
+      <div className={styles.heroText}>
+        <p className={styles.name}>{study.name}</p>
+        <h1>{study.title}</h1>
+        <p className={styles.intro}>{study.intro}</p>
+        {study.links.length > 0 && (
+          <p className={styles.links}>
+            {study.links.map(({ label, href }, index) => (
+              <a
+                key={href}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={index === 0 ? "btn" : "btn btn-outline"}
+              >
+                {label}
+                <ArrowOut />
+              </a>
+            ))}
           </p>
         )}
+      </div>
 
-        <div className="mt-8 flex flex-wrap gap-2">
-          {caseStudy.stack.map((tech) => (
-            <Chip key={tech}>{tech}</Chip>
-          ))}
-        </div>
-
-        {(primaryLink || links.repo) && (
-          <div className="mt-8 flex flex-wrap gap-3">
-            {primaryLink && (
-              <Button variant="primary" size="sm" href={primaryLink} external>
-                <span className="inline-flex items-center gap-2">
-                  {links.live ? "Visit live site" : "View on store"}
-                  <ExternalLink className="h-4 w-4" strokeWidth={1.5} />
-                </span>
-              </Button>
-            )}
-            {links.repo && (
-              <Button variant="outline" size="sm" href={links.repo} external>
-                View code / docs
-              </Button>
-            )}
+      <div className={styles.heroSide} data-cord={cord}>
+        {spec ? (
+          <div
+            className={styles.heroArt}
+            data-edge={art === "lavarage" ? "cord" : undefined}
+            style={{ "--ratio": `${spec.compact[0]} / ${spec.compact[1]}` } as CSSProperties}
+          >
+            <Picture
+              alt={spec.alt}
+              themed={spec.themed}
+              priority
+              wideSizes="50vw"
+              wide={(theme) => compact(art!, spec, theme)}
+              compact={(theme) => compact(art!, spec, theme)}
+            />
           </div>
+        ) : (
+          "shot" in hero && (
+            <div className={styles.heroShot}>
+              <Image
+                src={hero.shot.src}
+                alt={hero.shot.alt}
+                width={hero.shot.width}
+                height={hero.shot.height}
+                sizes="(min-width: 1024px) 50vw, 90vw"
+                priority
+              />
+            </div>
+          )
         )}
-      </Reveal>
-
-      <Reveal delay={0.12}>
-        <StatStrip stats={caseStudy.stats} />
-      </Reveal>
-    </header>
+      </div>
+    </section>
   );
+}
+
+function compact(art: string, spec: Scene, theme: string) {
+  return {
+    src: `/images/story/${art}${spec.themed ? `-${theme}` : ""}-sm.webp`,
+    width: spec.compact[0],
+    height: spec.compact[1],
+  };
 }

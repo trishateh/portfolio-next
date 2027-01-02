@@ -1,18 +1,25 @@
-# Trisha Teh — Senior Full-Stack Web3 Engineer
+# Trisha Teh
 
-Trisha Teh is a Senior Full-Stack Web3 Engineer and Blockchain Developer, and a former medical doctor (MBBS, International Medical University). She has 5+ years of experience in web3, having shipped 20+ projects across 5+ chains, processing $200M+ in volume via Lavarage and reaching ~300k users. She is currently a Web3 Full Stack Engineer at Yei Finance and spoke at Solana Summit 2025.
+Senior full-stack engineer in Malaysia, working remotely. 5+ years building software and 20+ products shipped, across DeFi, GameFi, e-commerce and mobile. Builds trading, lending and payments products: React and React Native front ends, Go and Node services, and smart contracts on EVM chains. Has also built client SDKs for Solana programs.
 
-## Key Links
+Now a senior full-stack engineer at Yei Finance, since October 2025. Before that: head of product and full-stack developer at Lavarage (2024 to 2025), and blockchain developer at Salad Ventures (2022 to 2024). Spoke at Solana Summit APAC in June 2025 on "Where AI Meets On-Chain Infrastructure". Speaks English, Mandarin and Malay. Worked as a doctor before moving into software.
 
-- Website: https://www.trishateh.com
-- Arcaden case study: https://www.trishateh.com/projects/arcaden
-- GitHub: https://github.com/trishateh
+## Work
+
+- [TrueKredit OS](https://www.trishateh.com/projects/truekredit-os): the borrower app for licensed money lenders, in React Native.
+- [Yei Finance](https://www.trishateh.com/projects/yei-finance): a DeFi app on Sei with a money market, a bridge and a swap.
+- [Clovis](https://www.trishateh.com/projects/clovis): one deposit that earns across several chains and can be borrowed against. Live on mainnet.
+- [Lavarage](https://www.trishateh.com/projects/lavarage-dapp): margin trading for small tokens on Solana, with more than $200M traded.
+- [Lenders Portal](https://www.trishateh.com/projects/lenders-portal): where Lavarage's lenders make offers and watch their loans.
+- [Partners Portal](https://www.trishateh.com/projects/partners-portal): API keys for teams building on Lavarage.
+- [Arcaden](https://www.trishateh.com/projects/arcaden): a web3 arcade built in four months that grew to 300,000 users.
+- [MAPACS 2026](https://www.trishateh.com/projects/mapacs-asm-2026): the website and shop for a surgical congress in Penang.
+
+Also built Yei Sentinel, an on-chain monitoring and alert system that is internal to Yei Finance and has no public page.
+
+## Contact
+
+- Message form: https://www.trishateh.com/#contact
 - LinkedIn: https://www.linkedin.com/in/trishateh
-- X (Twitter): https://twitter.com/_disco_giraffe
-
-## Flagship Projects
-
-- Lavarage DApp — Decentralized spot margin trading platform for long-tail assets on Solana; processed $200M+ in trading volume.
-- Yei Finance — Production-grade DeFi super-app on Sei spanning money market, cross-chain bridge, and token swap.
-- Clovis — Cross-chain DeFi platform for lending and borrowing across multiple networks, currently live on testnet.
-- Partners / Lenders Portal — Portals for Lavarage partners to manage API keys and for liquidity providers to create, monitor, and manage loan offers.
+- GitHub: https://github.com/trishateh
+- X: https://twitter.com/_disco_giraffe

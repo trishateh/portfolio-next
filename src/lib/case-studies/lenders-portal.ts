@@ -1,106 +1,82 @@
-import type { CaseStudy } from "./schema";
+import type { CaseStudy } from "./types";
 
 export const lendersPortal: CaseStudy = {
   slug: "lenders-portal",
-  eyebrow: "deep dive — defi lending",
-  title: "Run a lending book from the Lenders Portal",
-  gradientWord: "Lenders Portal",
+  name: "Lenders Portal",
+  title: "The other side of every trade.",
   intro:
-    "The Lenders Portal is the liquidity-provider side of Lavarage. It's where lenders create loan offers, set their own terms, and watch how the borrowers drawing on their capital are performing. Access is permissionless but gated by a Lava Rock NFT, and lenders can run offers actively, stake passively, or backstop liquidations. As one of the engineers on the portal, I worked on the dashboard that turns a stream of raw on-chain lending positions into something a liquidity provider can actually read and manage.",
-  role: "Full-stack Engineer",
+    "When someone trades with leverage on Lavarage, somebody else is lending them the money. This is where the lenders set their terms and keep an eye on their loans.",
+  role: "Head of product and full-stack developer, Lavarage",
   stack: ["React", "TypeScript", "NestJS", "Solana"],
-  stats: [
-    { value: "$200M+", label: "trader volume funded by lender liquidity" },
-    { value: "3", label: "lender roles — active, passive, liquidator" },
-    { value: "Real-time", label: "position and liquidation monitoring" },
+  facts: [
+    { value: "$200M+", label: "in trades funded by lenders" },
+    { value: "Three ways", label: "to lend: make offers, stake, or back liquidations" },
+    { value: "Live", label: "positions and liquidations as they happen" },
   ],
-  links: {
-    live: "https://yield.lavarage.xyz",
-    repo: "https://lavarage.gitbook.io/lavarage",
+  links: [
+    { label: "Open the portal", href: "https://yield.lavarage.xyz" },
+    { label: "Read the docs", href: "https://lavarage.gitbook.io/lavarage" },
+  ],
+  hero: {
+    wall: "lilac",
+    cord: "left",
+    shot: {
+      src: "/images/lenders-portal/position-monitoring.webp",
+      width: 1600,
+      height: 815,
+      alt: "The Position Monitoring page, listing loans with loan-to-value, interest and a medium or high risk label",
+    },
   },
-  beats: [
+  sections: [
     {
-      eyebrow: "Overview",
-      heading: "The whole lending book at a glance",
+      title: "How is my money doing?",
       body: [
-        "A lender lands on a dashboard built to answer one question fast: how is my capital doing right now? The stat cards up top show Total Liquidity Deployed, Active Positions, the count of positions running hot above 75% LTV, and Total Pending Interest — the money currently owed but not yet claimed. Below that, a Recent Offers list and a Quick Actions panel put the next move one click away.",
-        "The walkthrough here moves through the portal the way a lender would: check the headline numbers, glance at recent offers, then jump into creating a new one or reviewing positions. The whole thing is designed so a liquidity provider can get a read on their book in seconds rather than parsing raw chain data.",
-      ],
-      media: [
-        {
-          type: "image",
-          src: "/images/lenders-portal/dashboard.webp",
-          alt: "Lavarage Lenders Portal dashboard with stat cards for total liquidity deployed, active positions, high-LTV positions, and pending interest",
-          aspect: "auto",
-        },
-        {
-          type: "video",
-          src: "/images/lenders-portal/portal-demo.mp4",
-          poster: "/images/lenders-portal/portal-demo-poster.webp",
-          alt: "Screen recording walkthrough of the Lavarage Lenders Portal dashboard and its lending modules",
-          aspect: "video",
-        },
+        "The dashboard answers that first: how much is lent out, how many positions are open, how many have crossed 75% loan-to-value, and how much interest is waiting.",
       ],
     },
     {
-      eyebrow: "Loan offers",
-      heading: "Set your terms, token by token",
+      title: "Lend on your own terms.",
       body: [
-        "Active lenders don't lend into a generic pool — they create loan offers, each one scoped to a specific token with its own APR and LTV terms. The offers table lays out every offer the lender runs: the token, the APR they're charging, current utilization, max exposure, available liquidity, the LTV ceiling, and whether the offer is active or paused.",
-        "Edit and pause controls sit right on each row, so a lender can retune an offer or pull it entirely as market conditions shift. That's the core lever of being an active lender: you decide which long-tail tokens you're willing to back, at what rate, and against how much collateral.",
+        "Lenders make an offer for each token they’re willing to back, with their own interest rate and loan-to-value limit. When the market turns, they can change an offer or pause it.",
+        "Money goes in and out in SOL or USDC from the Balances page.",
       ],
-      media: [
+      shots: [
         {
-          type: "image",
+          src: "/images/lenders-portal/edit-offer.webp",
+          width: 1280,
+          height: 632,
+          alt: "The Edit Offer screen, where a lender sets the interest rate, maximum exposure and loan-to-value for a token",
+        },
+        {
           src: "/images/lenders-portal/loan-offers.webp",
-          alt: "Lavarage Lenders Portal loan offers table listing per-token offers with APR, utilization, max exposure, available liquidity, LTV, and status",
-          aspect: "auto",
+          width: 1600,
+          height: 810,
+          alt: "The Balances page, with SOL and USDC balances and a form to deposit or withdraw",
         },
       ],
     },
     {
-      eyebrow: "Risk",
-      heading: "Watching the positions your capital backs",
+      title: "Risk shows up early.",
       body: [
-        "Every offer a lender makes ends up collateralizing borrower positions, and the Position Monitoring page is where those get tracked in real time. It rolls up the totals — positions outstanding, interest earned, average APR — and then lists each borrower position with its opened date, asset, borrowed amount, current LTV, liquidation price, APR, and accrued interest.",
-        "The part that matters most is the risk column. Positions are flagged High or Medium risk with color-coded badges as their LTV climbs toward liquidation, so a lender can see trouble building before it becomes a loss rather than after.",
-      ],
-      media: [
-        {
-          type: "image",
-          src: "/images/lenders-portal/position-monitoring.webp",
-          alt: "Lavarage Lenders Portal position monitoring page tracking borrower positions with LTV, liquidation price, APR, accrued interest, and risk badges",
-          aspect: "auto",
-        },
+        "Every loan is listed with its loan-to-value, interest and risk. As a position gets closer to liquidation it’s marked medium, then high, so a lender can see it coming.",
       ],
     },
     {
-      eyebrow: "Liquidations",
-      heading: "When a position crosses the line",
+      title: "A receipt for every liquidation.",
       body: [
-        "When a borrower position breaches its liquidation threshold, it gets closed out, and the Liquidations log is the lender's record of what happened. Each event shows the liquidation timestamp, the position ID, the amount borrowed, what the collateral actually sold for after fees, and the claim status — including funds already returned to the lender's wallet.",
-        "Every line links straight to the on-chain liquidation, sell, and send transactions, so nothing has to be taken on trust. Under normal circumstances, lenders are shielded from the bad-debt side of a liquidation; this log is where that protection becomes something they can audit for themselves.",
+        "When a position does get closed, the log shows what was borrowed, what the collateral sold for and whether the money is back in the lender’s wallet. Each row links to the transactions on-chain, so lenders can check it for themselves.",
       ],
-      media: [
+      shots: [
         {
-          type: "image",
-          src: "/images/lenders-portal/liquidations.webp",
-          alt: "Lavarage Lenders Portal liquidations event log showing timestamps, position IDs, borrowed amounts, sale proceeds, claim status, and on-chain transaction links",
-          aspect: "auto",
+          src: "/images/lenders-portal/liquidation-log.webp",
+          width: 1600,
+          height: 632,
+          alt: "The Liquidations page, with amounts borrowed and recovered and links to each transaction",
         },
       ],
     },
   ],
-  outcome: {
-    heading: "The supply side, made legible",
-    body: [
-      "The Lenders Portal gives liquidity providers everything they need to run a lending book on Lavarage: create and price loan offers, monitor the borrower positions their capital backs in real time, and audit liquidations down to the on-chain transaction. It's the supply side of a protocol that has funded over $200M in leveraged trading volume for long-tail assets.",
-    ],
-  },
   related: ["lavarage-dapp", "partners-portal", "yei-finance"],
-  seo: {
-    title: "Lenders Portal Case Study | Trisha Teh",
-    description:
-      "A case study of the Lavarage Lenders Portal, where liquidity providers create loan offers, monitor borrower positions and risk, and audit liquidations on Solana.",
-  },
+  summary:
+    "The Lenders Portal is where people who fund trades on Lavarage set their terms, watch their loans and check every liquidation.",
 };

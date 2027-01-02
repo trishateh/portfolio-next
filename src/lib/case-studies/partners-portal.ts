@@ -1,67 +1,56 @@
-import type { CaseStudy } from "./schema";
+import type { CaseStudy } from "./types";
 
 export const partnersPortal: CaseStudy = {
   slug: "partners-portal",
-  eyebrow: "deep dive — developer platform",
-  title: "One secure home for partner API keys",
-  gradientWord: "API keys",
+  name: "Partners Portal",
+  title: "API keys for teams building on Lavarage.",
   intro:
-    "The Partners Portal is how integrators get onto the Lavarage API. It's a secure console for creating and managing the API keys that authenticate calls to the protocol's REST endpoints — everything from opening and closing positions to reading market data and pool liquidity. As one of the engineers on it, I worked on the portal and the key-management flow that sits between a partner and the protocol.",
-  role: "Full-stack Engineer",
+    "Other products can open and close trades through Lavarage’s API. Their developers come here to sign up, create API keys and manage them.",
+  role: "Head of product and full-stack developer, Lavarage",
   stack: ["React", "Auth0", "NestJS", "PostgreSQL"],
-  stats: [
-    { value: "20+", label: "integration partners onboarded" },
-    { value: "100/60s", label: "global API rate limit per key" },
-    { value: "6", label: "REST endpoint categories exposed" },
+  facts: [
+    { value: "20+", label: "partners onboarded" },
+    { value: "100 a minute", label: "requests allowed per key" },
+    { value: "Six", label: "groups of endpoints, from trading to market data" },
   ],
-  links: {
-    live: "https://partners-portal.lavarave.wtf",
-    repo: "https://lavarage-api.readme.io",
+  links: [
+    { label: "Open the portal", href: "https://partners-portal.lavarave.wtf" },
+    { label: "Read the API docs", href: "https://lavarage-api.readme.io" },
+  ],
+  hero: {
+    wall: "black",
+    cord: "right",
+    shot: {
+      src: "/images/partners-portal/api-keys.webp",
+      width: 1600,
+      height: 811,
+      alt: "The Partners Portal dashboard, listing active API keys with a button to revoke each one",
+    },
   },
-  beats: [
+  sections: [
     {
-      eyebrow: "Access",
-      heading: "Secure by the front door",
+      title: "These keys move real money.",
       body: [
-        "Before a partner can touch an API key, they have to get through the door properly. The portal opens on a clean auth screen — create an account or log in — with authentication handled by Auth0 rather than anything hand-rolled, and the usual terms-of-service and privacy consent captured up front.",
-        "Everything past this point is gated behind login. That's deliberate: API keys are credentials that can open and close real positions and move funds through the protocol, so the console that mints them is treated as a secure surface from the very first screen.",
+        "A key from here can open and close real positions, so there’s nothing to see until you’ve signed in. Auth0 handles that part.",
       ],
-      media: [
+      shots: [
         {
-          type: "image",
           src: "/images/partners-portal/signup.webp",
-          alt: "Lavarage Partners Portal sign-up and login screen with secure authentication, and terms-of-service and privacy links",
-          aspect: "auto",
+          width: 1600,
+          height: 757,
+          alt: "The Partners Portal sign-up screen",
         },
       ],
     },
     {
-      eyebrow: "API keys",
-      heading: "Create, track, and revoke in one place",
+      title: "Create a key, or switch it off.",
       body: [
-        "Inside, the dashboard is a straightforward key-management console. A partner can create a new API key, see every active key they hold with its unique identifier and creation timestamp, and revoke any key the moment it's no longer needed or might be compromised. Each key becomes the API key that authenticates the partner's calls to the Lavarage REST API.",
-        "That API is broad — core trading, portfolio operations, utilities, lending and staking, partner integration with webhooks and MEV protection, and market data — all rate-limited per key to keep any one integrator from overwhelming the protocol. The portal's job is to make the credential behind all of that easy to issue, easy to see, and easy to cut off.",
-      ],
-      media: [
-        {
-          type: "image",
-          src: "/images/partners-portal/api-keys.webp",
-          alt: "Lavarage Partners Portal API keys dashboard showing a create-key action and a list of active keys with identifiers, status, timestamps, and a revoke action",
-          aspect: "auto",
-        },
+        "Partners can create a key, see when each one was made, and revoke it the moment it’s not needed or might have leaked.",
+        "The same key works for trading, portfolios, lending, staking and market data. Requests are limited per key, so one busy partner can’t slow everyone else down.",
       ],
     },
   ],
-  outcome: {
-    heading: "The integration layer",
-    body: [
-      "The Partners Portal is the on-ramp to the Lavarage API — secure sign-up, self-service key creation, and one-click revocation for the credentials that authenticate every integration. It has enabled secure API key management for 20+ partners building on top of the protocol.",
-    ],
-  },
   related: ["lavarage-dapp", "lenders-portal", "yei-finance"],
-  seo: {
-    title: "Partners Portal Case Study | Trisha Teh",
-    description:
-      "A case study of the Lavarage Partners Portal, a secure Auth0-gated console for creating, tracking, and revoking the API keys that authenticate partner integrations.",
-  },
+  summary:
+    "The Partners Portal lets other teams build on Lavarage: sign up, create API keys and revoke them in one place.",
 };

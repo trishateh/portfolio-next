@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
-import NotFoundHero from "./components/NotFoundHero";
-import GradientBG from "./components/ui/GradientBG";
-import Section from "./components/ui/Section";
-import Container from "./components/ui/Container";
-import NotFoundArt from "./components/ui/NotFoundArt";
+import Link from "next/link";
+import Picture from "./components/home/Picture";
+import Footer from "./components/site/Footer";
+import Header from "./components/site/Header";
+import styles from "./components/site/not-found.module.css";
 
 export const metadata: Metadata = {
   title: "Page not found | Trisha Teh",
@@ -14,21 +12,33 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <>
-      <Navbar />
-      <GradientBG className="min-h-screen">
-        <Section className="pt-32 md:pt-36">
-          <Container>
-            <div className="grid lg:grid-cols-12 gap-12 items-center">
-              <NotFoundHero />
-              <div className="lg:col-span-6">
-                <NotFoundArt />
-              </div>
-            </div>
-          </Container>
-        </Section>
-      </GradientBG>
+    <div className={styles.screen}>
+      <Header onBlack />
+      <main id="main" className={styles.page}>
+        <div className={styles.text}>
+          <h1>Something came unplugged.</h1>
+          <p>There’s no page here. It may have moved, or the link had a typo.</p>
+          <div className={styles.actions}>
+            <Link href="/" className="btn">
+              Go to the home page
+            </Link>
+            <Link href="/#projects" className="btn btn-outline">
+              See my work
+            </Link>
+          </div>
+        </div>
+        <div className={styles.art}>
+          <Picture
+            alt="A red cord that has come loose from a glass T-shaped block"
+            themed={false}
+            breakpoint={40}
+            wideSizes="(min-width: 64em) 72vw, 100vw"
+            wide={() => ({ src: "/images/story/unplugged-wide.webp", width: 1440, height: 620 })}
+            compact={() => ({ src: "/images/story/unplugged-sm.webp", width: 390, height: 300 })}
+          />
+        </div>
+      </main>
       <Footer />
-    </>
+    </div>
   );
 }
