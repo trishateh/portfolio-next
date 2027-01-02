@@ -1,85 +1,54 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { SITE_URL, sharing, socials } from "@/lib/site";
+import JsonLd from "./components/site/JsonLd";
+import styles from "./components/site/site.module.css";
+import { themeScript } from "./components/site/theme-script";
 import "./globals.css";
 
-// Self-hosted latin subsets of the Google Fonts variable files. Google
-// intermittently serves extensionless font URLs that crash the Next 14.1
-// `next/font/google` loader at build time.
-const instrumentSans = localFont({
-  src: "./fonts/InstrumentSans-latin.woff2",
-  variable: "--font-instrument-sans",
-  weight: "400 600",
-  display: "swap",
-  // Off to keep the same load-time fallback as when served from Google.
-  adjustFontFallback: false,
-});
-
-const jetbrainsMono = localFont({
-  src: "./fonts/JetBrainsMono-latin.woff2",
-  variable: "--font-jetbrains-mono",
-  weight: "100 800",
+// Self-hosted: `next/font/google` in Next 14.1 crashes on some of the font URLs
+// Google serves. Licence in fonts/HostGrotesk-OFL.txt.
+const hostGrotesk = localFont({
+  src: "./fonts/HostGrotesk-latin.woff2",
+  variable: "--font-host-grotesk",
+  weight: "300 800",
   display: "swap",
 });
 
-const bricolage = localFont({
-  src: "./fonts/BricolageGrotesque-latin.woff2",
-  variable: "--font-bricolage",
-  weight: "200 800",
-  display: "swap",
-  // Off to keep the same load-time fallback as when served from Google.
-  adjustFontFallback: false,
-});
+const title = "Trisha Teh, senior full-stack engineer";
+const description =
+  "Senior full-stack engineer with 5+ years building trading, lending and payments products, on-chain and off.";
+
+const images = [
+  {
+    url: "/images/og/home.jpg",
+    width: 1200,
+    height: 630,
+    alt: "I used to be a doctor. Now I build software. A red pulse turns into a price chart.",
+  },
+];
 
 export const metadata: Metadata = {
-  title: "Trisha Teh | Senior Full-Stack Engineer, Web2 × Web3",
-  description:
-    "Senior full-stack engineer and former medical doctor. Five years shipping DeFi protocols, e-commerce platforms and mobile apps from first commit to production — $200M+ in volume processed, 300K+ users.",
-  keywords: [
-    "senior web3 engineer",
-    "blockchain developer",
-    "web3 developer",
-    "web3 frontend",
-    "smart contracts",
-    "solidity",
-    "defi",
-    "dapp development",
-    "ethereum",
-    "solana",
-    "full stack developer"
-  ],
-  authors: [{ name: "Trisha Teh" }],
+  metadataBase: new URL(SITE_URL),
+  title,
+  description,
+  authors: [{ name: "Trisha Teh", url: SITE_URL }],
   creator: "Trisha Teh",
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  metadataBase: new URL("https://www.trishateh.com"),
-  alternates: {
-    canonical: "/",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Trisha Teh | Senior Full-Stack Engineer, Web2 × Web3",
-    description:
-      "Senior full-stack engineer and former medical doctor. Five years shipping DeFi protocols, e-commerce platforms and mobile apps from first commit to production — $200M+ in volume processed, 300K+ users.",
-    creator: "@_disco_giraffe",
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
   openGraph: {
-    title: "Trisha Teh | Senior Full-Stack Engineer, Web2 × Web3",
-    url: "https://www.trishateh.com",
-    description:
-      "Senior full-stack engineer and former medical doctor. Five years shipping DeFi protocols, e-commerce platforms and mobile apps from first commit to production — $200M+ in volume processed, 300K+ users.",
+    title,
+    description,
+    url: SITE_URL,
     type: "website",
-    locale: "en_US",
-    siteName: "Trisha Teh Portfolio",
+    images,
+    ...sharing.openGraph,
   },
+  twitter: { title, description, images, ...sharing.twitter },
+  manifest: "/manifest.json",
 };
 
 const jsonLd = {
@@ -87,65 +56,52 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://www.trishateh.com/#person",
+      "@id": `${SITE_URL}/#person`,
       name: "Trisha Teh",
       jobTitle: "Senior Full-Stack Engineer",
       description:
-        "Senior full-stack web3 engineer and blockchain developer, and former medical doctor, building DeFi and blockchain products across multiple chains.",
-      url: "https://www.trishateh.com",
-      sameAs: [
-        "https://github.com/trishateh",
-        "https://www.linkedin.com/in/trishateh",
-        "https://twitter.com/_disco_giraffe",
-      ],
+        "Senior full-stack engineer with 5+ years of experience. Builds trading and lending products, from React front ends to Go services and smart contracts.",
+      url: SITE_URL,
+      sameAs: Object.values(socials),
       knowsAbout: [
-        "Solidity",
-        "Smart Contracts",
         "DeFi",
-        "React",
-        "Next.js",
-        "TypeScript",
+        "Smart contracts",
+        "Solidity",
         "Solana",
         "Ethereum",
-        "Rust",
+        "React",
+        "Next.js",
+        "React Native",
+        "TypeScript",
+        "Go",
         "Node.js",
       ],
-      alumniOf: "International Medical University",
-      worksFor: {
-        "@type": "Organization",
-        name: "Yei Finance",
-      },
+      knowsLanguage: ["en", "zh", "ms"],
+      alumniOf: { "@type": "CollegeOrUniversity", name: "International Medical University" },
+      worksFor: { "@type": "Organization", name: "Yei Finance" },
     },
     {
       "@type": "WebSite",
-      "@id": "https://www.trishateh.com/#website",
-      name: "Trisha Teh Portfolio",
-      url: "https://www.trishateh.com",
-      publisher: {
-        "@id": "https://www.trishateh.com/#person",
-      },
+      "@id": `${SITE_URL}/#website`,
+      name: "Trisha Teh",
+      url: SITE_URL,
+      publisher: { "@id": `${SITE_URL}/#person` },
     },
   ],
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${instrumentSans.variable} ${jetbrainsMono.variable} ${bricolage.variable}`}>
+    // The theme script adds attributes to <html> before React starts.
+    <html lang="en" className={hostGrotesk.variable} suppressHydrationWarning>
       <head>
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
-        <link rel="icon" href="/favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <link rel="manifest" href="/manifest.json" />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className={instrumentSans.className}>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+      <body>
+        <a href="#main" className={styles.skip}>
+          Skip to content
+        </a>
+        <JsonLd data={jsonLd} />
         {children}
       </body>
     </html>

@@ -1,0 +1,396 @@
+/* ------------------------------------------------------------------ hero
+   The same walls and cord as the home page: text on one side, and the art on
+   the other with the cord coming down into it. */
+.hero {
+  color: var(--on-dark);
+  --ring: var(--on-dark);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.soft {
+  background: var(--wall-soft);
+  color: var(--on-soft);
+  --ring: var(--on-soft);
+  --cord-left: var(--cord-soft-left-sm);
+  --cord-right: var(--cord-soft-right-sm);
+}
+.lilac {
+  background: var(--wall-lilac);
+  color: var(--on-lilac);
+  --ring: var(--on-lilac);
+  --cord-left: var(--cord-lilac-left-sm);
+}
+.black {
+  background: var(--wall-black);
+  --cord-left: var(--cord-black-left-sm);
+  --cord-right: var(--cord-black-right-sm);
+}
+
+.heroText {
+  padding: 6.5rem 1.25rem 1.5rem;
+}
+
+.name {
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.hero h1 {
+  font-size: clamp(2.1rem, 11vw, 3.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.intro {
+  margin-top: 1.125rem;
+  max-width: 36rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-top: 1.5rem;
+}
+
+.links a {
+  gap: 0.5rem;
+}
+
+.heroSide {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background-repeat: no-repeat;
+  background-size: 11.282% 100%;
+}
+
+.heroSide[data-cord="left"] {
+  background-image: var(--cord-left);
+  background-position: left top;
+}
+
+.heroSide[data-cord="right"] {
+  background-image: var(--cord-right);
+  background-position: right top;
+}
+
+.heroArt img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ratio);
+  mask-image: linear-gradient(transparent, #000 7%);
+}
+
+/* A screenshot hangs in front of the cord, which runs on past it. */
+.heroShot {
+  padding: 2.5rem 1.25rem;
+}
+
+/* Under the text, the cord comes out of the wall instead of starting with a cut. */
+@media (max-width: 63.9988em) {
+  .heroSide {
+    mask-image: linear-gradient(transparent, #000 2.5rem);
+  }
+}
+
+.heroShot img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14), 0 24px 60px -12px rgb(0 0 0 / 0.5);
+}
+
+/* ----------------------------------------------------------------- facts */
+.facts {
+  display: grid;
+  gap: 1.5rem 1.25rem;
+  padding: 2.25rem 1.25rem;
+}
+
+.facts > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.facts dd {
+  margin-bottom: 0.375rem;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.facts dt {
+  max-width: 30ch;
+  color: var(--muted);
+}
+
+.credits {
+  display: grid;
+  gap: 1rem 1.25rem;
+  margin: 0 1.25rem;
+  padding: 1.5rem 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.facts + .credits {
+  margin-top: 0;
+}
+
+.credits:first-child {
+  margin-top: 2.25rem;
+}
+
+.credits dt {
+  font-weight: 500;
+}
+
+.credits dd {
+  color: var(--muted);
+}
+
+/* -------------------------------------------------------------- sections */
+.section {
+  display: grid;
+  gap: 1.5rem;
+  padding: 3.5rem 1.25rem 0;
+}
+
+.section h2,
+.more h2 {
+  font-size: clamp(1.75rem, 8vw, 2.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.038em;
+}
+
+.words p + p {
+  margin-top: 0.9rem;
+}
+
+.words {
+  max-width: 40rem;
+}
+
+.shots {
+  display: grid;
+  gap: 1rem;
+}
+
+.shots figure {
+  min-width: 0;
+}
+
+.shots img,
+.shots video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+/* ------------------------------------------------------------------ more */
+.more {
+  padding: 4.5rem 1.25rem 4rem;
+}
+
+.more h2 {
+  margin-bottom: 1.5rem;
+}
+
+.moreList a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.25rem;
+  align-items: center;
+  gap: 0.125rem 0.75rem;
+  padding: 0.875rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.moreList a h3 {
+  font-size: 1.375rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.moreList a p {
+  grid-row: 2;
+  color: var(--muted);
+}
+
+.moreList a svg {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  transition: transform 0.2s;
+}
+
+.moreList a:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+}
+
+.moreList a:hover svg {
+  transform: translateX(4px);
+}
+
+.all {
+  margin-top: 1.75rem;
+}
+
+@media (min-width: 40em) {
+  .heroText {
+    padding: 8rem 2.5rem 2rem;
+  }
+
+  .heroShot {
+    padding: 1rem 2.5rem 3.5rem;
+  }
+
+  .facts,
+  .section,
+  .more {
+    padding-inline: 2.5rem;
+  }
+
+  .facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-block: 2.75rem;
+  }
+
+  .credits {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-inline: 2.5rem;
+  }
+
+  .credits > div:last-child {
+    grid-column: span 2;
+  }
+
+  .section {
+    padding-top: 5rem;
+  }
+
+  .shots img,
+  .shots video,
+  .heroShot img {
+    border-radius: 16px;
+  }
+}
+
+@media (min-width: 64em) {
+  .hero,
+  .body {
+    --u: calc(100vw / 1440);
+    font-size: clamp(1rem, calc(18 * var(--u)), 1.5rem);
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    /* One screen, unless the window is taller than the artwork looks good in. */
+    min-height: max(calc(560 * var(--u)), min(100svh, calc(800 * var(--u))));
+  }
+
+  .heroText {
+    align-self: center;
+    padding: max(calc(104 * var(--u)), 6rem) calc(40 * var(--u)) calc(48 * var(--u))
+      calc(64 * var(--u));
+  }
+
+  .hero h1 {
+    font-size: max(calc(66 * var(--u)), 2.75rem);
+    line-height: 1;
+  }
+
+  .intro {
+    max-width: 32em;
+  }
+
+  /* Side by side with the flat wall, the art's inner edge has to melt as well.
+     A cord on that side sits 2.8% in, so there is less room to do it. */
+  .heroArt {
+    --melt: 10%;
+  }
+  .heroSide[data-cord="left"] .heroArt,
+  .heroArt[data-edge="cord"] {
+    --melt: 2.5%;
+  }
+  .heroArt img {
+    /* In a short window the picture gives up some empty wall at the bottom. */
+    max-height: max(calc(600 * var(--u)), 100vh);
+    max-height: max(calc(600 * var(--u)), 100svh);
+    object-fit: cover;
+    object-position: top;
+    mask-image: linear-gradient(transparent, #000 7%),
+      linear-gradient(90deg, transparent, #000 var(--melt));
+    mask-composite: intersect;
+  }
+
+  .heroShot {
+    align-self: center;
+    margin-block: auto;
+    padding: calc(110 * var(--u)) calc(64 * var(--u)) calc(56 * var(--u)) calc(20 * var(--u));
+  }
+
+  .facts,
+  .section,
+  .more {
+    padding-inline: calc(64 * var(--u));
+  }
+
+  .facts {
+    padding-block: calc(52 * var(--u));
+    gap: calc(36 * var(--u));
+  }
+
+  .facts dd {
+    font-size: calc(40 * var(--u));
+  }
+
+  .credits {
+    gap: calc(36 * var(--u));
+    margin-inline: calc(64 * var(--u));
+  }
+
+  .section {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: calc(44 * var(--u)) calc(56 * var(--u));
+    padding-top: calc(120 * var(--u));
+  }
+
+  .section h2,
+  .more h2 {
+    max-width: 14em;
+    font-size: max(calc(50 * var(--u)), 2.4rem);
+  }
+
+  .words {
+    padding-top: 0.5em;
+    max-width: 36em;
+  }
+
+  .shots {
+    grid-column: 1 / -1;
+  }
+
+  /* Pairs share a row and line up on their top edge. */
+  .shots[data-count="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: calc(24 * var(--u));
+  }
+
+  .more {
+    padding-block: calc(140 * var(--u)) calc(110 * var(--u));
+  }
+
+  .moreList {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: calc(40 * var(--u));
+  }
+}

@@ -1,38 +1,28 @@
-import { CaseStudySchema, type CaseStudy } from "./schema";
+import type { CaseStudy } from "./types";
 import { arcaden } from "./arcaden";
+import { clovis } from "./clovis";
+import { domainService } from "./domain-service";
 import { lavarageDapp } from "./lavarage-dapp";
 import { lendersPortal } from "./lenders-portal";
-import { partnersPortal } from "./partners-portal";
-import { yeiFinance } from "./yei-finance";
-import { clovis } from "./clovis";
 import { mapacsAsm2026 } from "./mapacs-asm-2026";
+import { partnersPortal } from "./partners-portal";
 import { solanaNftDrop } from "./solana-nft-drop";
-import { domainService } from "./domain-service";
-import { kreditMy } from "./kredit-my";
+import { truekreditOs } from "./truekredit-os";
+import { yeiFinance } from "./yei-finance";
 
-// Registry of all case studies. Each entry is validated at module load so a
-// malformed case study fails the build instead of rendering a broken page.
-const entries: CaseStudy[] = [
-  arcaden,
+export const caseStudies: CaseStudy[] = [
+  truekreditOs,
+  yeiFinance,
+  clovis,
   lavarageDapp,
   lendersPortal,
   partnersPortal,
-  yeiFinance,
-  clovis,
+  arcaden,
   mapacsAsm2026,
-  solanaNftDrop,
   domainService,
-  kreditMy,
+  solanaNftDrop,
 ];
 
-export const caseStudies: CaseStudy[] = entries.map((entry) =>
-  CaseStudySchema.parse(entry)
-);
-
 export function getCaseStudy(slug: string): CaseStudy | undefined {
-  return caseStudies.find((cs) => cs.slug === slug);
-}
-
-export function getAllCaseStudies(): CaseStudy[] {
-  return caseStudies;
+  return caseStudies.find((study) => study.slug === slug);
 }

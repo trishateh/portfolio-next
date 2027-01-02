@@ -1,137 +1,114 @@
-import type { CaseStudy } from "./schema";
+import type { CaseStudy } from "./types";
 
 export const arcaden: CaseStudy = {
   slug: "arcaden",
-  eyebrow: "deep dive — web3 gaming",
-  title: "Play, collect, and earn on Arcaden",
-  gradientWord: "Arcaden",
-  cardImage: "/images/arcaden/arcaden-hero.webp",
+  name: "Arcaden",
+  title: "An arcade where the loot is yours.",
   intro:
-    "Arcaden was a web3 gaming platform where players logged in with Sign-In with Ethereum, topped up in-game tokens, traded collectibles, and staked NFT characters on quests. I worked on the smart contracts and frontend features that connected the arcade economy to the blockchain.",
-  role: "Full-stack Web3 Developer",
-  stack: [
-    "Next.js",
-    "React",
-    "TypeScript",
-    "Solidity",
-    "SIWE",
-    "ERC-721 / ERC-1155",
+    "Arcaden is a web3 arcade. You top up, collect characters, kit them out and send them on quests. We shipped it in four months, and I wrote the smart contracts for staking and minting.",
+  role: "Blockchain developer, Salad Ventures",
+  stack: ["Solidity", "React", "Next.js", "NestJS", "TypeScript", "Python"],
+  facts: [
+    { value: "300,000", label: "users" },
+    { value: "Four months", label: "from start to launch" },
+    { value: "5,000+", label: "old NFTs moved across without gas fees" },
   ],
-  stats: [
-    { value: "5,000+", label: "V1 NFTs migrated gaslessly" },
-    { value: "50,000+", label: "collectibles mintable via lazy minting" },
-    { value: "300%", label: "engagement lift from gamified staking" },
-    { value: "0", label: "exploits across burn & mint contracts" },
-  ],
-  links: {},
-  beats: [
+  links: [
     {
-      eyebrow: "Onboarding",
-      heading: "One door for gamers, another for degens",
+      label: "Staking contract",
+      href: "https://polygonscan.com/address/0x6efd558C9694Be4A40EE260dcA3Db56689f61be7#code",
+    },
+    {
+      label: "Minting contract",
+      href: "https://polygonscan.com/address/0xaA471316D84579c6CF52C8240b9e21A1f6A21DE7#code",
+    },
+    {
+      label: "Migration contract",
+      href: "https://bscscan.com/token/0x19e234fbeE6e3cBfd135CE9e0867d8a5729b1136#code",
+    },
+  ],
+  hero: { wall: "black", cord: "left", art: "game" },
+  sections: [
+    {
+      title: "Two kinds of players, one front door.",
       body: [
-        "Arcaden had to welcome two very different audiences: traditional gamers who expect an email and password, and crypto-natives who expect to connect a wallet. The login screen offered both — classic credentials alongside secure wallet authentication using Sign-In with Ethereum (SIWE).",
-        "Once inside, the homepage kept everything one click away. Auto-rotating banners surfaced the latest games, drops, and rewards, so players always landed on something new without digging through menus.",
+        "Some players have never owned a crypto wallet, and others prefer to use one for everything. So you can use an email and password, or sign in with your wallet.",
       ],
-      media: [
+      shots: [
         {
-          type: "image",
           src: "/images/arcaden/login.webp",
-          alt: "Arcaden login screen offering email sign-in and Web3 wallet connection",
-          aspect: "auto",
-        },
-        {
-          type: "video",
-          src: "/images/arcaden/home.mp4",
-          poster: "/images/arcaden/arcaden-hero.webp",
-          alt: "Arcaden homepage with auto-rotating feature banners",
-          aspect: "video",
+          width: 1272,
+          height: 798,
+          alt: "Arcaden’s login screen, with email and password fields",
         },
       ],
     },
     {
-      eyebrow: "The economy",
-      heading: "Turning crypto into playable value",
+      title: "Topping up, and spending it.",
       body: [
-        "Players deposited selected cryptocurrencies to receive in-game tokens — the fuel for arcade games, quests, and rewards. The mSALD Hub extended this further, letting users convert their tokens seamlessly and unlock new ways to play and earn.",
-        "The marketplace closed the loop: players opened weapon treasure chests, purchased collectibles, and picked out avatars from the Avatar Store, giving every earned token somewhere fun to go.",
+        "Players deposit tokens from Ethereum, Polygon or BNB Chain and get credits to play with.",
+        "The home page shows what’s new, from games to drops and rewards, and the shop sells chests, weapons and avatars.",
       ],
-      media: [
+      shots: [
         {
-          type: "image",
-          src: "/images/arcaden/top_up.webp",
-          alt: "Arcaden crypto deposit screen for converting tokens into in-game currency",
-          aspect: "auto",
+          src: "/images/arcaden/lobby-poster.webp",
+          video: "/images/arcaden/lobby.mp4",
+          width: 1044,
+          height: 938,
+          alt: "Screen recording of Arcaden’s home page",
         },
         {
-          type: "video",
-          src: "/images/arcaden/shop.mp4",
-          poster: "/images/arcaden/top_up.webp",
-          alt: "Arcaden marketplace showing treasure chests, collectibles and the Avatar Store",
-          aspect: "video",
-        },
-        {
-          type: "image",
-          src: "/images/arcaden/mSald.webp",
-          alt: "Arcaden mSALD Hub for converting cryptocurrency tokens into in-game tokens",
-          aspect: "auto",
+          src: "/images/arcaden/store-poster.webp",
+          video: "/images/arcaden/store.mp4",
+          width: 1044,
+          height: 1064,
+          alt: "Screen recording of Arcaden’s shop, with upgrade items and avatars",
         },
       ],
     },
     {
-      eyebrow: "On-chain migration",
-      heading: "Burning V1 into V2, without gas or exploits",
+      title: "Burn the old one, get a new one.",
       body: [
-        "When Arcaden moved to its V2 collectibles, existing World of Arcaden V1 G3M NFT holders needed a safe path forward. On Burn Island, holders burned their V1 G3Ms in exchange for V2 Collectibles — a gasless migration I worked on securing, which moved 5,000+ NFTs with zero exploits.",
-        "The V2 minting contracts used lazy minting and signature minting, so in-app treasures only became on-chain NFTs when a player chose to mint. Holders of G3M Material and Weapon Collectibles could mint equivalent V2 G3M NFTs and view them on OpenSea — 50,000+ collectibles ready to cross over without upfront gas costs.",
+        "Burn Island moves Arcaden’s first NFTs to new contracts. Players burn the old one and get its replacement. I worked on making that safe, and free of gas fees. More than 5,000 moved, with no exploits.",
+        "New items stay in the game until you choose to mint them, so nobody pays gas for a sword they don’t want on-chain.",
       ],
-      media: [
+      shots: [
         {
-          type: "image",
           src: "/images/projects/burn-island.webp",
-          alt: "Arcaden Burn Island where V1 G3M NFTs are burned for V2 Collectibles",
-          aspect: "auto",
+          width: 1600,
+          height: 784,
+          alt: "Burn Island, where players swap an old NFT for a new collectible",
         },
         {
-          type: "image",
           src: "/images/projects/v2minting.webp",
-          alt: "Arcaden minting interface for converting collectibles into V2 G3M NFTs",
-          aspect: "auto",
+          width: 756,
+          height: 741,
+          alt: "The minting screen for turning in-game items into NFTs",
         },
       ],
     },
     {
-      eyebrow: "Play to earn",
-      heading: "Staking that feels like a game, not a form",
+      title: "Staking that feels like a game.",
       body: [
-        "Avatar characters (ERC-721) could equip weapons (ERC-1155) to accumulate combat points — each avatar with unique abilities, each loadout a personal strategy.",
-        "Equipped characters were then staked onto the Quest Board to embark on quests and earn rewards. Better gear meant better odds, turning what is usually a dry staking transaction into a loop players actually wanted to repeat — engagement rose 300% after launch.",
+        "Staking is usually a form. You type a number, press a button and wait. Here you pick a character, give it weapons and send it on a quest, and better gear means better odds. Engagement went up 300% after we launched it.",
       ],
-      media: [
+      shots: [
         {
-          type: "image",
           src: "/images/projects/nft-staking.webp",
-          alt: "Arcaden avatar NFTs equipping weapon NFTs to accumulate combat points",
-          aspect: "auto",
+          width: 1200,
+          height: 671,
+          alt: "An Arcaden character being equipped with weapons",
         },
         {
-          type: "image",
-          src: "/images/arcaden/quest-board.webp",
-          alt: "Arcaden quest board where staked characters embark on quests for rewards",
-          aspect: "auto",
+          src: "/images/arcaden/quests.webp",
+          width: 1200,
+          height: 744,
+          alt: "The quest board, where players send characters on quests",
         },
       ],
     },
   ],
-  outcome: {
-    heading: "A full arcade economy, on-chain",
-    body: [
-      "Arcaden shipped as a complete play-collect-earn loop: SIWE onboarding, token top-ups, a live marketplace, a gasless V1→V2 migration, and gamified NFT staking. The platform is no longer online, but the contracts behind Burn Island, V2 minting, and NFT staking remain verifiable on-chain — and this page keeps the product as it looked in production.",
-    ],
-  },
-  related: ["solana-nft-drop", "domain-service", "lavarage-dapp"],
-  seo: {
-    title: "Arcaden Case Study | Trisha Teh",
-    description:
-      "A case study of Arcaden, a web3 gaming platform where players log in with Sign-In with Ethereum, top up in-game tokens, trade collectibles, and stake NFT characters on quests to play, collect, and earn.",
-  },
+  related: ["lavarage-dapp", "clovis", "domain-service"],
+  summary:
+    "Arcaden is a web3 arcade that grew to 300,000 users. I wrote smart contracts for staking and minting, and helped move 5,000 NFTs without gas fees.",
 };

@@ -1,19 +1,14 @@
 import type { MetadataRoute } from "next";
-import { getAllCaseStudies } from "@/lib/case-studies";
+import { caseStudies } from "@/lib/case-studies";
+import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
+  const lastModified = new Date();
   return [
-    {
-      url: "https://www.trishateh.com/",
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 1.0,
-    },
-    ...getAllCaseStudies().map((cs) => ({
-      url: `https://www.trishateh.com/projects/${cs.slug}`,
-      lastModified: now,
+    { url: `${SITE_URL}/`, lastModified, changeFrequency: "monthly", priority: 1 },
+    ...caseStudies.map(({ slug }) => ({
+      url: `${SITE_URL}/projects/${slug}`,
+      lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
